@@ -1,0 +1,10 @@
+// Gerçek zamanlı akıcılık ölçümü (vsync kapalı). node tools/hiz.mjs runs.json [dusuk]
+import pp from 'puppeteer-core'; import fs from 'fs'; import path from 'path';
+const runs = fs.readFileSync(process.argv[2], 'utf8'), low = process.argv[3] === 'dusuk';
+const b = await pp.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--mute-audio', '--disable-gpu-vsync', '--disable-frame-rate-limit', ...(low ? ['--force_low_power_gpu', '--use-adapter-luid=0'] : ['--force_high_performance_gpu'])] });
+const p = await b.newPage(); await p.setViewport({ width: 1920, height: 1080 }); p.on('pageerror', (e) => console.log('HATA', e.message)); await p.goto('file:///' + path.resolve('index.html').replace(/\\/g, '/') + '#sinama'); await p.waitForFunction('window.__t');
+console.log(await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' }), e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e.UNMASKED_RENDERER_WEBGL); }));
+for (const [n, f] of [['başlık', ''], ['koşu 4', '4'], ['koşu 7 fırtına', '7'], ['son koşu', 'son']]) {
+  const r = await p.evaluate(async (f, runs) => { const t = window.__t; if (f === 'son') { t.bot(false); t.load(JSON.parse(runs), 8); t.son(); t.K.r = true; } else if (f) { t.load(JSON.parse(runs), +f); t.bot(true); } await new Promise((r) => setTimeout(r, 900)); const a = []; let l = performance.now(); const e = l + 3500; await new Promise((res) => { const k = (x) => { const n = performance.now(); a.push(n - l); l = n; n < e ? requestAnimationFrame(k) : res(); }; requestAnimationFrame(k); }); a.sort((x, y) => x - y); const m = a.reduce((x, y) => x + y, 0) / a.length; return { kare: a.length, ort: +m.toFixed(2), p95: +a[(a.length * 0.95) | 0].toFixed(2), enk: +a[a.length - 1].toFixed(1), olcek: t.s.scale, x: Math.round(t.s.x) }; }, f, runs); console.log(n, JSON.stringify(r));
+}
+await b.close();

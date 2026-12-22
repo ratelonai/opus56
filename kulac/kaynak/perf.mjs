@@ -1,0 +1,10 @@
+// gerçek GPU süresi: her sahnede N kare çizip glFinish ile ölçer. node perf.mjs low|high genişlik yükseklik
+import pp from 'puppeteer-core'; const [, , pw = 'low', w = 1920, h = 1080] = process.argv;
+const br = await pp.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--mute-audio', ...(pw == 'low' ? ['--use-adapter-luid=' + (process.env.LUID || '0,0')] : ['--force_high_performance_gpu'])] });
+const p = await br.newPage(); await p.setViewport({ width: +w, height: +h }); await p.evaluateOnNewDocument(pw => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, a) { return g.call(this, t, { ...a, powerPreference: pw == 'low' ? 'low-power' : 'high-performance' }); }; }, pw);
+const t0 = Date.now(); await p.goto('file:///C:/Opus56/3-tanri/index.html#dbg'); await p.waitForFunction('window.__k', { timeout: 60000 }); console.log('yükleme ms', Date.now() - t0);
+console.log(await p.evaluate(async () => {
+  const k = window.__k, gl = k.R.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'), px = new Uint8Array(4), out = [gl.getParameter(e.UNMASKED_RENDERER_WEBGL), k.W.join('x') + ' k=' + k.Q.k]; k.manual(true);
+  const m = async n => { await k.run(.1); const N = 25; for (let i = 0; i < 3; i++) k.draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const a = performance.now(); for (let i = 0; i < N; i++) k.draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const d = (performance.now() - a) / N; out.push(n + ': ' + d.toFixed(1) + ' ms, çağrı ' + k.R.info.render.calls); };
+  await k.run(1); await m('başlık'); for (const y of [-15, -120, -235, -335]) { k.go('dive', y); await k.run(3); await m('dalış ' + y); } k.fakePath(); k.go('reveal'); await k.run(11); await m('damla'); await k.run(12); await m('tanrı'); k.go('povScene'); await k.run(6); await m('avuç'); k.go('still'); await k.run(12); await m('bin yıl'); return out.join('\n'); }));
+await br.close();

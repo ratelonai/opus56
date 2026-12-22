@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus 5.6 ile beş iş · Ratelon</title>
+<meta name="description" content="Claude Opus 5.6'ya yaptırdığım dört oyun ve bir sürpriz. Tarayıcıda aç, kendin dene.">
+<meta property="og:title" content="Opus 5.6 ile beş iş · Ratelon">
+<meta property="og:description" content="Dört oyun ve bir sürpriz. Tarayıcıda aç, kendin dene.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ratelonai.github.io/opus56/">
+<meta property="og:image" content="https://ratelonai.github.io/opus56/gorsel/kara-delik.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101216'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23E0A44A' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Plex;src:url(yazi/IBMPlexSans-Variable.ttf) format("truetype");font-weight:100 700;font-display:swap}
+:root{color-scheme:dark;--zemin:#101216;--panel:#16191f;--cizgi:#2a2f39;--krem:#f3efe6;--gri:#a9adb5;--kehribar:#e0a44a;--murekkep:#141517}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--krem);font:400 17px/1.55 Plex,system-ui,sans-serif}
+.sar{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 48px}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin:0 0 20px;max-width:14ch;text-wrap:balance}
+header p{max-width:58ch;margin:0;color:var(--gri);font-size:1.1rem}
+a{color:var(--kehribar);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--kehribar);outline-offset:4px}
+.is{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 44px;align-items:center;padding:44px 0;border-top:1px solid var(--cizgi)}
+.kare{display:block;overflow:hidden;border-radius:6px;background:var(--panel)}
+.kare img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.kare:hover img{transform:scale(1.025)}
+h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:650}
+.is p{margin:0 0 14px;max-width:44ch}
+.sure{font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--gri)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:22px 0 18px}
+.oyna{background:var(--krem);color:var(--murekkep);text-decoration:none;font-weight:650;padding:12px 26px;border-radius:4px}
+.oyna:hover{background:var(--kehribar)}
+details{color:var(--gri)}
+summary{cursor:pointer;color:var(--krem);padding:4px 0}
+blockquote{margin:10px 0 0;padding:16px 18px;background:var(--panel);border-radius:4px;color:var(--krem);font-size:.98rem}
+.not{border-top:1px solid var(--cizgi);padding:44px 0 72px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
+.not h2{font-size:1.25rem;letter-spacing:-.01em}
+.not p{margin:0 0 12px;color:var(--gri);max-width:56ch}
+@media(max-width:760px){header{padding:44px 0 32px}.is,.not{grid-template-columns:minmax(0,1fr)}.is{padding:32px 0}.sar{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){.kare img{transition:none}}
+</style>
+</head>
+<body>
+<div class="sar">
+<header>
+<h1>Opus 5.6 ile beş iş</h1>
+<p>Claude Opus 5.6’ya dört garip oyun fikri verdim, beşincide sadece “beni şaşırt” dedim. Hepsi tarayıcıda açılıyor, kurulum yok. Bilgisayarda, Chrome ya da Edge ile, sesi açıp dene.</p>
+</header>
+<main>
+<article class="is">
+<a class="kare" href="kara-delik/" tabindex="-1" aria-hidden="true"><img src="gorsel/kara-delik.jpg" width="1280" height="720" alt="Kutunun içindeki kara delik, akşam ışığında bir masanın üstünde duruyor"></a>
+<div><h2>Evcil Kara Delik</h2><p>Kapına bir kutu bırakılmış, içinde minik bir kara delik var. Besledikçe büyüyor.</p><div class="sure">Yapımı yaklaşık 44 dakika sürdü</div>
+<div class="dugmeler"><a class="oyna" href="kara-delik/" aria-label="Evcil Kara Delik oyna">Oyna</a><a href="https://github.com/ratelonai/opus56/tree/main/kara-delik" aria-label="Evcil Kara Delik kaynak kodu">Kaynak kod</a></div>
+<details><summary>Komutu gör (sonunu ele verebilir)</summary><blockquote>Evimde minik bir evcil kara delik besliyorum. Yedikçe büyüyor. Sonunda evi, oyunun kendi düğmelerini, en son da beni yutuyor.</blockquote></details></div>
+</article>
+<article class="is">
+<a class="kare" href="gelgit/" tabindex="-1" aria-hidden="true"><img src="gorsel/gelgit.jpg" width="1280" height="720" alt="Gün batımında, denizin üstündeki ahşap iskelede koşan alevli figür"></a>
+<div><h2>Gelgit</h2><p>İki fener arasında alev taşıyorsun. Dönüşte karşına az önceki koşun çıkıyor.</p><div class="sure">Yapımı yaklaşık 27 dakika sürdü</div>
+<div class="dugmeler"><a class="oyna" href="gelgit/" aria-label="Gelgit oyna">Oyna</a><a href="https://github.com/ratelonai/opus56/tree/main/gelgit" aria-label="Gelgit kaynak kodu">Kaynak kod</a></div>
+<details><summary>Komutu gör (sonunu ele verebilir)</summary><blockquote>Aşırı hızlı bir platform oyunu. Aynı parkurda gidip geliyorum ve önceki koşularımın birebir kopyaları karşıma çıkıyor. Tek düşmanım eski hâllerim.</blockquote></details></div>
+</article>
+<article class="is">
+<a class="kare" href="kulac/" tabindex="-1" aria-hidden="true"><img src="gorsel/kulac.jpg" width="1280" height="720" alt="Karanlık suda feneriyle inen dalgıç ve çevresindeki mor denizanaları" loading="lazy"></a>
+<div><h2>Kulaç</h2><p>Karanlık okyanusta tek bir fenerle dibe dalıyorsun. Kulaklık tak.</p><div class="sure">Yapımı yaklaşık 54 dakika sürdü</div>
+<div class="dugmeler"><a class="oyna" href="kulac/" aria-label="Kulaç oyna">Oyna</a><a href="https://github.com/ratelonai/opus56/tree/main/kulac" aria-label="Kulaç kaynak kodu">Kaynak kod</a></div>
+<details><summary>Komutu gör (sonunu ele verebilir)</summary><blockquote>Karanlık okyanusta tek bir fenerle dibe dalıyorum. Sonunda anlıyorum ki bütün okyanus, kadim bir tanrının avucundaki bir damla suymuş.</blockquote></details></div>
+</article>
+<article class="is">
+<a class="kare" href="tekirdag/" tabindex="-1" aria-hidden="true"><img src="gorsel/tekirdag.jpg" width="1280" height="720" alt="Ay ışığında uyuyan dev turuncu kedi, sırtında ışıklı bir şehir" loading="lazy"></a>
+<div><h2>Tekirdağ</h2><p>Gece bekçisisin. Dev kedi uyanırsa sırtındaki şehir kayıp gidecek.</p><div class="sure">Yapımı yaklaşık 37 dakika sürdü</div>
+<div class="dugmeler"><a class="oyna" href="tekirdag/" aria-label="Tekirdağ oyna">Oyna</a><a href="https://github.com/ratelonai/opus56/tree/main/tekirdag" aria-label="Tekirdağ kaynak kodu">Kaynak kod</a></div>
+<details><summary>Komutu gör (sonunu ele verebilir)</summary><blockquote>Uyuyan dev turuncu bir kedinin sırtında minik bir şehir var. Kediyi uyutmazsam şehir kayıp gidecek.</blockquote></details></div>
+</article>
+<article class="is">
+<a class="kare" href="kirpik/" tabindex="-1" aria-hidden="true"><img src="gorsel/kirpik.jpg" width="1280" height="720" alt="Siyah kâğıt kırpıklarının duvara düşürdüğü renkli balina ve şehir resmi" loading="lazy"></a>
+<div><h2>Kırpık</h2><p>“Beni şaşırt” deyince çıkan iş. Lambaları yak, sonra kendi yazını ya da resmini dene.</p><div class="sure">Yapımı yaklaşık 25 dakika sürdü</div>
+<div class="dugmeler"><a class="oyna" href="kirpik/" aria-label="Kırpık aç">Aç</a><a href="https://github.com/ratelonai/opus56/tree/main/kirpik" aria-label="Kırpık kaynak kodu">Kaynak kod</a></div>
+<details><summary>Komutu gör (kısaltılmış)</summary><blockquote>Beni şaşırt. Konuyu, yöntemi ve ortaya ne çıkacağını sen seç. Sürprizi önceden açıklama. Birkaç yaratıcı yaklaşımı değerlendir, en güçlü fikri seç ve bütün emeğini tek, tamamlanmış bir işe ver. İlk çalışan sürümde durma. Başarısını doğrudan gözlemleyebileceğin bir ölçüt seç ve bitmiş işi ona göre dene.</blockquote></details></div>
+</article>
+
+</main>
+<section class="not">
+<div><h2>İlk dört komutun sonu</h2><p>Her birinin sonuna şunu ekledim:</p><blockquote>Three.js kullan, tarayıcıda açılsın, orta seviye bir laptopta akıcı çalışsın. Gerisi tamamen sana ait: görünüş, ses, oynanış, hikâye. Bugüne kadar yaptığın en etkileyici iş olsun ve beklemediğim bir şeyle beni şaşırt. Bitirmeden önce kendin açıp dene, içine sinmeyeni düzelt.</blockquote></div>
+<div><h2>Videodakiyle farkı</h2><p>Buradakiler Opus 5.6’nın bitirdiği ilk sürümler. Videodaki ve bu sayfadaki bazı görüntüler sonraki grafik denemesinden, o yüzden küçük farklar görebilirsin.</p><p>Aynı komut sende başka bir sonuç verebilir.</p><p><a href="https://www.youtube.com/@ratelonai">YouTube’da Ratelon</a><br><a href="https://github.com/ratelonai/opus56">Bütün kaynak kodlar</a></p></div>
+</section>
+</div>
+</body>
+</html>

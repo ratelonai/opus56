@@ -1,0 +1,37 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tekirdağ · Gece Vardiyası</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4l6 5h12l6-5v14a12 11 0 0 1-24 0z' fill='%23f58a26'/%3E%3Cpath d='M8 18q3 3 6 0M18 18q3 3 6 0' stroke='%23331008' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*FONTS*/
+h1,h2,button,b,#hint,#names,#load{font-variation-settings:'SOFT' 100,'WONK' 1}#names span{font-variation-settings:normal}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#07060d;color:#ffe9cc;font-family:"Alegreya Sans",sans-serif;font-weight:500;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+.ov{position:fixed;pointer-events:none;transition:opacity 1.1s ease;will-change:opacity}
+.d{font-family:"Fraunces",serif;font-weight:400}
+#title{left:0;right:0;top:max(6vh,24px);text-align:center;opacity:0}
+#title h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#title p{font-size:clamp(18px,1.9vw,27px);color:#ffe9cc;text-shadow:0 0 5px #08061a,0 1px 14px #08061a}
+#go{left:0;right:0;bottom:max(9vh,34px);text-align:center;opacity:0}
+#go button{pointer-events:auto;cursor:pointer;background:none;border:0;color:#ffd9a0;font:900 clamp(24px,2.6vw,36px)/1.2 "Fraunces",serif;padding:.35em .6em;text-shadow:0 0 30px #ff8a3088,0 2px 16px #08061a}
+#go button:hover{color:#fff}#go button:focus-visible{outline:3px solid #ffb45a;outline-offset:4px;border-radius:6px}#go small{display:block;font-size:16px;color:#d9c6c0;margin-top:.4em;text-shadow:0 1px 10px #08061a}
+#hud{left:max(3vw,20px);bottom:max(3.4vh,18px);display:flex;align-items:center;gap:16px;opacity:0}
+#hud svg{width:74px;height:46px;overflow:visible}
+#hud b{font:900 30px/1 "Fraunces",serif;color:#ffd9a0;text-shadow:0 1px 14px #08061a;font-variant-numeric:tabular-nums}
+#say{left:50%;bottom:max(6.5vh,26px);transform:translateX(-50%);width:min(860px,90vw);text-align:center;font-size:clamp(20px,2.05vw,30px);line-height:1.28;text-shadow:0 0 4px #08061a,0 1px 14px #08061a;opacity:0;transition:opacity .35s;text-wrap:balance}
+#hint{left:50%;top:max(4vh,22px);transform:translateX(-50%);width:min(640px,60vw);text-align:center;font:900 clamp(19px,1.75vw,26px)/1.25 "Fraunces",serif;color:#ffd08a;text-shadow:0 0 4px #08061a,0 1px 18px #08061a;opacity:0;transition:opacity .5s;text-wrap:balance}
+#names{inset:0;transition:none}#names div{position:absolute;transform:translate(-50%,-100%);text-align:center;font:900 clamp(17px,1.7vw,26px)/1.1 "Fraunces",serif;color:#4b1730;text-shadow:0 0 4px #ffeede,0 0 12px #ffeede,0 0 22px #ffe3cf;opacity:0;transition:opacity .9s;white-space:nowrap}#names span{display:block;font:italic 500 clamp(15px,1.25vw,19px)/1.25 "Alegreya Sans",sans-serif;margin-top:.15em}
+#end{left:0;right:0;top:max(6vh,24px);text-align:center;opacity:0;transition:opacity 2.2s}#end h2{font:900 clamp(36px,6.4vw,98px)/1 "Fraunces",serif;color:#4b1730;text-shadow:0 0 40px #ffd9b0}#end p{font-size:clamp(18px,1.7vw,25px);margin-top:.6em;color:#4b1730;text-shadow:0 0 5px #ffeede,0 0 18px #ffe3cf}
+#again{right:max(3vw,20px);bottom:max(3vh,18px);opacity:0;pointer-events:none}#again button,#mute{background:none;border:0;color:#ffe9cc;font:900 19px/1 "Fraunces",serif;cursor:pointer;padding:12px;text-shadow:0 1px 12px #1a0a18}#mute{position:fixed;right:max(2.4vw,12px);top:max(2.4vh,12px);opacity:.75;pointer-events:auto}#mute:hover,#again button:hover{opacity:1;color:#fff}#mute:focus-visible,#again button:focus-visible{outline:3px solid #ffb45a;border-radius:6px}
+#mute svg{width:26px;height:26px;display:block;filter:drop-shadow(0 1px 6px #08061a)}
+.day #say,.day #again button,.day #mute{color:#4b1730;text-shadow:0 0 5px #ffeede,0 0 14px #ffeede}.day #mute svg{filter:none}
+@media(max-width:700px){#say{bottom:max(13vh,90px)}#hint{width:76vw}}
+#load{inset:0;display:grid;place-items:center;font:900 24px "Fraunces",serif;color:#ffd9a0}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="names" class="ov"></div>
+<div id="title" class="ov"><h1>TEKİRDAĞ</h1><p>Nüfus 312. Rakım değişken.</p></div>
+<div id="go" class="ov"><button>Gece vardiyasına başla</button><small>Kulaklık iyi olur. Beş altı dakika sürer.</small></div>
+<div id="hud" class="ov"><svg viewBox="-50 -30 100 60" aria-hidden="true"><path id="eyeF" fill="#ffc24d"/><path id="eyeP" fill="#170a08"/><path id="eyeL" fill="none" stroke="#ffe9cc" stroke-width="4.5" stroke-linecap="round"/></svg><b id="clk">00:00</b></div>
+<div id="hint" class="ov"></div><div id="say" class="ov" aria-live="polite"></div>
+<div id="end" class="ov"><h2></h2><p></p></div><div id="again" class="ov"><button>Yarın gece yine</button></div>
+<button id="mute" aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z" fill="currentColor"/><path id="mW" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+<div id="load" class="ov">Kedi yatıyor…</div>
+<script>/*JS*/</script></body></html>

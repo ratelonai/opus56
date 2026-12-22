@@ -1,0 +1,7 @@
+// kullanım: node shot.mjs ad "js" [gpu]  — file:// üzerinden açar, adımları koşar, görüntü alır
+import pp from 'puppeteer-core'; const [, , name, code, w = 1280, h = 720] = process.argv;
+const br = await pp.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const p = await br.newPage(); await p.setViewport({ width: +w, height: +h }); const seen = new Set(); const log = s => { s = String(s).slice(0, 1500); if (!seen.has(s)) { seen.add(s); console.log(s); } }; p.on('pageerror', e => log('ERR ' + e.stack)); p.on('console', m => { if (m.type() !== 'log' || 1) log(m.type() + ': ' + m.text()); });
+await p.goto('file:///C:/Opus56/3-tanri/index.html#dbg'); try { await p.waitForFunction('window.__k', { timeout: 40000 }); } catch (e) { log('yuklenmedi'); await br.close(); process.exit(1); }
+let n = 0; globalThis.snap = 0; await p.exposeFunction('snap', async () => { const f = `../.shots/${name}${n++}.jpg`; await p.screenshot({ path: f, type: 'jpeg', quality: 86 }); return f; });
+const r = await p.evaluate(`(async()=>{const k=window.__k;const css=document.createElement('style');css.textContent='*{transition:none!important}';document.head.append(css);${code}})()`); if (r !== undefined) console.log(JSON.stringify(r)); await br.close();

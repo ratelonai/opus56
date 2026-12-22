@@ -1,0 +1,1 @@
+{"name":"evcil-kara-delik","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node build.mjs","watch":"node build.mjs --watch"},"dependencies":{"@fontsource/baloo-2":"^5.3.1","@fontsource/patrick-hand":"^5.3.1","esbuild":"^0.28.2","three":"^0.188.0"}}

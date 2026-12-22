@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kırpık</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101013'/><path d='M7 12l9-5 8 8-11 10z' fill='%23ece6da'/></svg>">
+<style>
+:root{--ink:#ece8df;--dim:#a39e95;--line:rgba(236,232,223,.2);--l0:#ff3b2e;--l1:#2fe05a;--l2:#4a5cff;--l3:#ffe3b8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#050506;color:var(--ink);font:400 16px/1.35 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#perde{position:fixed;inset:0;display:grid;place-items:end center;padding-bottom:6.5vh;transition:opacity .7s;pointer-events:none}
+#perde.git{opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
+#basla{pointer-events:auto;display:flex;align-items:center;gap:.8em;padding:.8em 1.5em .8em 1.1em;border:1px solid rgba(255,214,160,.45);border-radius:99px;background:rgba(10,8,6,.62);font-size:clamp(17px,1.35vw,24px);cursor:pointer;transition:background .25s,border-color .25s}
+#basla:hover{background:rgba(60,38,16,.7);border-color:#ffd9a0}
+#basla:disabled{opacity:.6;cursor:default}
+#basla i{width:.72em;height:.72em;border-radius:50%;background:#ffd9a0;box-shadow:0 0 14px 3px rgba(255,190,110,.6)}
+#altyazi{position:fixed;left:50%;bottom:max(5vh,34px);transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:clamp(18px,1.5vw,28px);padding:.42em .95em .46em;border-radius:12px;background:rgba(8,8,10,.78);opacity:0;transition:opacity .4s;pointer-events:none}
+#masa.gor~#altyazi{bottom:108px}
+#altyazi.gor{opacity:1}
+#gec{position:fixed;right:22px;bottom:20px;border:0;border-radius:12px;background:rgba(8,8,10,.55);color:var(--ink);padding:10px 16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .15s}
+#gec.gor{opacity:1;pointer-events:auto;transition:opacity .6s 1.5s}#gec:hover{background:rgba(40,40,44,.8)}
+#masa{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:20px;background:rgba(9,9,11,.74);border:1px solid rgba(236,232,223,.1);opacity:0;pointer-events:none;transition:opacity .7s,transform .7s;max-width:calc(100vw - 24px)}
+#masa.gor{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.dingin #masa.gor:not(:focus-within){opacity:0}
+#masa .grup{display:flex;gap:8px}
+.lamba{width:46px;height:46px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:transparent;color:var(--c);cursor:pointer;font-size:17px;transition:background .18s,box-shadow .18s,color .18s}
+.lamba:hover{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.lamba[aria-pressed=true]{background:var(--c);color:#08080a;box-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+#l2:not([aria-pressed=true]){color:#8d99ff}#l2[aria-pressed=true]{color:#fff}
+.cizgi{width:1px;height:28px;background:var(--line);flex:none}
+#soz{display:flex;margin:0}
+#sozyaz{width:15.5em;min-width:0;height:46px;padding:0 14px;border-radius:12px 0 0 12px;border:1px solid var(--line);border-right:0;background:rgba(255,255,255,.04);user-select:text;-webkit-user-select:text}
+#sozyaz::placeholder{color:var(--dim)}
+.dugme{height:46px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;white-space:nowrap;transition:background .18s}
+.dugme:hover{background:rgba(255,255,255,.1)}
+#soz .dugme{border-radius:0 12px 12px 0}
+.mesgul .dugme,.mesgul #sozyaz{opacity:.45;pointer-events:none}
+#ses{position:fixed;right:20px;top:18px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(9,9,11,.5);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .7s;display:grid;place-items:center}
+#ses.gor{opacity:.75;pointer-events:auto}#ses:hover{opacity:1}
+.dingin #ses.gor{opacity:0}
+.dingin canvas{cursor:none}
+#ses svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#ses[aria-pressed=false] .dalga{display:none}#ses:not([aria-pressed=false]) .kapali{display:none}
+.birak::after{content:"Resmi bırak";position:fixed;inset:18px;border:2px dashed var(--ink);border-radius:20px;display:grid;place-items:center;font-size:32px;font-weight:300;background:rgba(5,5,6,.6);pointer-events:none}
+#hata{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:30px;background:#0a0a0c;font-size:20px}
+[hidden]{display:none!important}
+@media (max-width:820px){#masa.gor~#altyazi{bottom:220px}#masa{flex-wrap:wrap;justify-content:center;gap:10px;width:calc(100vw - 24px);bottom:12px}.cizgi{display:none}#soz{flex:1 1 100%}#sozyaz{flex:1}}
+</style>
+</head>
+<body>
+<canvas id="sahne" aria-label="Karanlık bir odada, lambaların önünde asılı siyah kâğıt kırpıkları ve duvardaki gölgeleri"></canvas>
+<div id="perde"><button id="basla"><i></i>Işığı yak</button></div>
+<button id="gec">Geç</button>
+<div id="masa">
+  <div class="grup" role="group" aria-label="Lambalar">
+    <button class="lamba" id="l0" style="--c:var(--l0)" aria-label="Kırmızı lamba" aria-pressed="false">1</button>
+    <button class="lamba" id="l1" style="--c:var(--l1)" aria-label="Yeşil lamba" aria-pressed="false">2</button>
+    <button class="lamba" id="l2" style="--c:var(--l2)" aria-label="Mavi lamba" aria-pressed="false">3</button>
+    <button class="lamba" id="l3" style="--c:var(--l3)" aria-label="Dördüncü lamba" aria-pressed="false">4</button>
+  </div>
+  <span class="cizgi"></span>
+  <form id="soz"><input id="sozyaz" maxlength="28" placeholder="4. lambaya bir söz yaz" aria-label="Dördüncü lambanın göstereceği söz" autocomplete="off" spellcheck="false"><button class="dugme">Yansıt</button></form>
+  <span class="cizgi"></span>
+  <div class="grup"><button class="dugme" id="resimsec">Kendi resmin</button><button class="dugme" id="balina" hidden>Balina</button><button class="dugme" id="bakis">Bakış</button></div>
+  <input type="file" id="dosya" accept="image/*" hidden>
+</div>
+<p id="altyazi" role="status"></p>
+<button id="ses" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="dalga" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="kapali" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<div id="hata" hidden>Bu sahne WebGL2 istiyor.<br>Chrome ya da Edge'in güncel sürümüyle, donanım hızlandırma açıkken dene.</div>
+<script id="cozucu">/*COZUCU*/</script>
+<script>/*MOTOR*/</script>
+</body>
+</html>
