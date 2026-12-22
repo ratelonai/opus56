@@ -14,8 +14,6 @@ Claude Opus 5.6'ya dört garip oyun fikri verdim, beşincide sadece "beni şaş�
 
 Her klasördeki `index.html` tek başına çalışır. İndirip çift tıklaman yeterli, internet gerekmez. Bilgisayarda, Chrome ya da Edge ile, sesi açarak dene.
 
-Buradakiler Opus 5.6'nın bitirdiği ilk sürümler. Videodaki bazı görüntüler sonraki grafik denemesinden, küçük farklar olabilir.
-
 ## Komutlar
 
 Bazıları hikâyenin sonunu ele veriyor.
